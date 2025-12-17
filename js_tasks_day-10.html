@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Tasks Day-10</title>
+</head>
+
+<body>
+    <!-- Task-1 -->
+    <h4>1.Create an array of employees with name, age, and position.</h4>
+    <script>
+        let employees = [
+            { name: "Arun", age: 28, position: "Software Developer" },
+            { name: "Priya", age: 32, position: "Project Manager" },
+            { name: "Karthik", age: 25, position: "UI/UX Designer" }
+        ];
+
+        document.write("<h2>Employee List</h2>");
+
+        for (let i = 0; i < employees.length; i++) {
+            document.write(
+                "Name: " + employees[i].name + "<br>" +
+                "Age: " + employees[i].age + "<br>" +
+                "Position: " + employees[i].position + "<br><br>"
+            );
+        }
+
+
+
+    </script>
+
+    <!-- Task-2 -->
+    <h4>2.Fetch and display a list of products from an API.</h4>
+    <h2>Products</h2>
+    <div id="products"></div>
+    <script>
+        fetch("https://fakestoreapi.com/products").then(response => response.json()).then(data => {
+            let result = "";
+            data.forEach(product => {
+                result += `
+                <h3> ${product.title}</h3>
+                <p>Price:₹${product.price}</p>
+                <img src = "${product.image}" width = "100" ><hr>`;
+            });
+            document.getElementById("products").innerHTML = result;
+        })
+            .catch(error => {
+                document.getElementById("products").innerHTML = "Error loading products";
+                console.error(error);
+                document.write(error.message);
+            });
+
+
+    </script>
+
+
+    <!-- Task-3 -->
+    <h4>3.Sort an array of objects by age in ascending order.</h4>
+
+    <script>
+        let employees_list = [
+            { name: "Arun", age: 28, position: "Developer" },
+            { name: "Priya", age: 32, position: "Manager" },
+            { name: "Karthik", age: 25, position: "Designer" }
+        ];
+        employees_list.sort(function (a, b) {
+            return a.age - b.age;
+        });
+        document.write("<h2>Employees Sorted by Age</h2>");
+        for (let i = 0; i < employees_list.length; i++) {
+            document.write(
+                "Name: " + employees_list[i].name + "<br>" +
+                "Age: " + employees_list[i].age + "<br>" +
+                "Position: " + employees_list[i].position + "<br><br>"
+            );
+        }
+
+    </script>
+
+    <!-- Task-4 -->
+    <h4>4.Change the background color of a page when a button is clicked. </h4>
+
+    <script>
+        let students = [
+            { name: "Anu", grade: "A" },
+            { name: "Bala", grade: "B" },
+            { name: "Charan", grade: "A" },
+            { name: "Divya", grade: "C" }
+        ];
+
+        let gradeAStudents = students.filter(student => student.grade === "A");
+
+        document.write("<h2>Students with Grade A</h2>");
+
+        gradeAStudents.forEach(student => {
+            document.write(student.name + " - Grade: " + student.grade + "<br>");
+        });
+    </script>
+
+    <!-- Task-5 -->
+    <h4>5.Find a specific product in an array by name.</h4>
+    <script>
+        let products = [
+            { name: "Laptop", price: 50000 },
+            { name: "Mobile", price: 20000 },
+            { name: "Tablet", price: 15000 }
+        ];
+
+        let productName = "Mobile";
+
+        let foundProduct = products.find(product => product.name === productName);
+
+        document.write("<h3>Product Search Result</h3>");
+
+        if (foundProduct) {
+            document.write(
+                "Name: " + foundProduct.name + "<br>" +
+                "Price: ₹" + foundProduct.price
+            );
+        } else {
+            document.write("Product not found");
+        }
+    </script>
+
+
+
+    <!-- Task-6-->
+    <h4>6.Convert an array of objects to only an array of names.</h4>
+
+    <script>
+        // Original array of objects
+        let students_6 = [
+            { name: "Arun", age: 20 },
+            { name: "Priya", age: 21 },
+            { name: "Karthik", age: 19 }
+        ];
+
+        // Convert to array of names
+        let names_6 = students_6.map(student_6 => student_6.name);
+
+        // Display result
+        document.write("<h3>Names Array</h3>");
+        document.write(names_6);
+    </script>
+
+
+    <!-- Task-7 -->
+    <h4>7.Modify an object inside an array and update its value.</h4>
+
+
+    <script>
+        // Task 7 variables
+        let students_7 = [
+            { id: 1, name: "Arun", grade: "B" },
+            { id: 2, name: "Priya", grade: "A" },
+            { id: 3, name: "Karthik", grade: "C" }
+        ];
+
+        // Modify object: Update Arun's grade to A
+        for (let i = 0; i < students_7.length; i++) {
+            if (students_7[i].name === "Arun") {
+                students_7[i].grade = "A";
+            }
+        }
+
+        // Display updated array
+        document.write("<h3>Updated Students List</h3>");
+        students_7.forEach(student_7 => {
+            document.write(
+                "Name: " + student_7.name +
+                " | Grade: " + student_7.grade + "<br>"
+            );
+        });
+    </script>
+
+
+
+
+
+    <!-- Task-8-->
+    <h4>8.Count how many objects meet a specific condition.</h4>
+    <script>
+        let students_8 = [
+            { name: "Arun", grade: "A" },
+            { name: "Priya", grade: "B" },
+            { name: "Karthik", grade: "A" },
+            { name: "Meena", grade: "C" }
+        ];
+
+        // Count students with grade A
+        let countA_8 = students_8.filter(student => student.grade === "A").length;
+
+        document.write("Number of students with Grade A: " + countA_8);
+    </script>
+
+
+
+
+
+    <!-- Task-9 -->
+    <h4>Task-9: Search function to find objects dynamically</h4>
+    <input type="text" id="search-9" placeholder="Search name">
+    <button onclick="search_9()">Search</button>
+
+    <script>
+        let users_9 = [
+            { name: "Arun" },
+            { name: "Priya" },
+            { name: "Karthik" }
+        ];
+
+        function search_9() {
+            let value_9 = document.getElementById("search-9").value;
+            let result_9 = users_9.find(u => u.name === value_9);
+
+            document.write(result_9 ? result_9.name + " found" : "Not found");
+        }
+    </script>
+
+
+
+    <!-- Task-10 -->
+    <h4>10.Group objects based on a property value.</h4>
+
+    <script>
+        // Task 10 data
+        let employees_10 = [
+            { name: "Arun", department: "IT" },
+            { name: "Priya", department: "HR" },
+            { name: "Karthik", department: "IT" },
+            { name: "Meena", department: "Finance" },
+            { name: "Ravi", department: "HR" }
+        ];
+
+        // Grouping logic
+        let grouped_10 = {};
+
+        employees_10.forEach(emp => {
+            if (!grouped_10[emp.department]) {
+                grouped_10[emp.department] = [];
+            }
+            grouped_10[emp.department].push(emp.name);
+        });
+
+        // Display output
+        document.write("<h2>Task 10: Grouped Employees</h2>");
+
+        for (let dept in grouped_10) {
+            document.write("<b>" + dept + "</b><br>");
+            grouped_10[dept].forEach(name => {
+                document.write(name + "<br>");
+            });
+            document.write("<br>");
+        }
+    </script>
+
+
+
+    <!-- Task-11 -->
+    <h4>11.Remove a specific object from an array by property</h4>
+
+    <script>
+        let products_11 = [
+            { name: "Laptop", price: 50000 },
+            { name: "Mobile", price: 20000 },
+            { name: "Tablet", price: 30000 }
+        ];
+
+        let removeName_11 = "Laptop";
+
+        // Remove product by name
+        products_11 = products_11.filter(product_11 => product_11.name !== removeName_11);
+
+        document.write("<h3>Remaining Products</h3>");
+
+        products_11.forEach(product_11 => {
+            document.write(
+                "Name: " + product_11.name + "<br>" +
+                "Price: ₹" + product_11.price + "<br><br>"
+            );
+        });
+    </script>
+
+
+
+
+    <!-- Task-12 -->
+    <h4>12.Add new objects dynamically to an array.</h4>
+
+    <h3>Add Student (Task 12)</h3>
+
+    Name: <input type="text" id="name_12"><br><br>
+    Age: <input type="number" id="age_12"><br><br>
+    Grade: <input type="text" id="grade_12"><br><br>
+
+    <button onclick="addStudent_12()">Add Student</button>
+
+    <script>
+        let students_12 = [
+            { name: "Arun", age: 20, grade: "A" },
+            { name: "Priya", age: 21, grade: "B" }
+        ];
+
+        function addStudent_12() {
+            let name_12 = document.getElementById("name_12").value;
+            let age_12 = document.getElementById("age_12").value;
+            let grade_12 = document.getElementById("grade_12").value;
+
+            students_12.push({
+                name: name_12,
+                age: age_12,
+                grade: grade_12
+            });
+
+            document.write("<h3>Updated Student List</h3>");
+
+            for (let i = 0; i < students_12.length; i++) {
+                document.write(
+                    "Name: " + students_12[i].name + "<br>" +
+                    "Age: " + students_12[i].age + "<br>" +
+                    "Grade: " + students_12[i].grade + "<br><br>"
+                );
+            }
+        }
+    </script>
+
+
+    <!-- Task-13 -->
+    <h4>13.Merge two arrays of objects.</h4>
+    <script>
+        // Array 1: Books
+        let array13_1 = [
+            { title: "The Alchemist", author: "Paulo Coelho" },
+            { title: "1984", author: "George Orwell" }
+        ];
+
+        // Array 2: Books
+        let array13_2 = [
+            { title: "Sapiens", author: "Yuval Noah Harari" },
+            { title: "The Hobbit", author: "J.R.R. Tolkien" }
+        ];
+
+        // Merge arrays
+        let array13 = [...array13_1, ...array13_2];
+
+        // Display merged array
+        document.write("<h2>Merged Books Array</h2>");
+        array13.forEach(book => {
+            document.write("Title: " + book.title + ", Author: " + book.author + "<br>");
+        });
+    </script>
+
+
+    <!-- Task-14 -->
+    <h4>14.Clone an array of objects without affecting the original.</h4>
+
+    <script>
+        // Original array: Movies
+        let array14_original = [
+            { title: "Inception", director: "Christopher Nolan" },
+            { title: "Parasite", director: "Bong Joon-ho" }
+        ];
+
+        // Clone the array using JSON methods (deep copy)
+        let array14 = JSON.parse(JSON.stringify(array14_original));
+
+        // Modify the cloned array
+        array14[0].title = "Interstellar";
+
+        // Display original array
+        document.write("<h2>Original Array</h2>");
+        array14_original.forEach(movie => {
+            document.write("Title: " + movie.title + ", Director: " + movie.director + "<br>");
+        });
+
+        document.write("<h2>Cloned & Modified Array </h2>");
+        array14.forEach(movie => {
+            document.write("Title: " + movie.title + ", Director: " + movie.director + "<br>");
+        });
+
+    </script>
+
+    <!-- Task-15 -->
+    <h4>15.Create a function to calculate the total stock in an inventory.</h4>
+
+    <script>
+        // Inventory array
+        let inventory15 = [
+            { product: "Laptop", quantity: 10 },
+            { product: "Mouse", quantity: 25 },
+            { product: "Keyboard", quantity: 15 },
+            { product: "Monitor", quantity: 8 }
+        ];
+
+        // Function to calculate total stock
+        function calculateTotalStock(arr) {
+            let total = 0;
+            arr.forEach(item => {
+                total += item.quantity;
+            });
+            return total;
+        }
+
+        // Display total stock
+        let totalStock15 = calculateTotalStock(inventory15);
+        document.write("<h2>Total Stock</h2>");
+        document.write("Total items in inventory: " + totalStock15);
+    </script>
+
+</body>
+
+</html>
